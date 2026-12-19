@@ -1,0 +1,5 @@
+# Exclude pre-generated WAV voice files and offline build scripts from web deployment
+assets/audio/
+scripts/
+assets/data/questions_240.json
+.DS_Store
