@@ -128,7 +128,11 @@
       max-width: 27rem;
       padding-left: 0.75rem;
       padding-right: 0.75rem;
-      padding-bottom: 6.5rem;
+      padding-bottom: 1.5rem;
+    }
+    body.layout-iphone #google-ad-footer {
+      max-width: 27rem;
+      padding-bottom: 6.8rem;
     }
     body.layout-iphone .play-split-grid { display: block; }
     body.layout-iphone .play-prompt-col { position: static; margin-bottom: 1rem; }
@@ -150,7 +154,10 @@
 
     @media (max-width: 639px) {
       body.layout-auto #app-main {
-        padding-bottom: 6.2rem;
+        padding-bottom: 1.5rem;
+      }
+      body.layout-auto #google-ad-footer {
+        padding-bottom: 6.5rem;
       }
       body.layout-auto #play-bottom-nav {
         position: fixed;
@@ -534,6 +541,18 @@
     </section>
 
   </main>
+
+  <!-- ==================== 頁面底部 Google AdSense 橫幅廣告區 ==================== -->
+  <footer id="google-ad-footer" class="no-print max-w-5xl w-full mx-auto px-3 sm:px-6 pb-6 pt-1">
+    <div class="bg-white/85 backdrop-blur-sm rounded-2xl border-2 border-slate-200/90 px-3 py-2.5 shadow-sm text-center">
+      <div class="text-[11px] font-bold text-slate-400 tracking-wider uppercase mb-1.5 select-none">
+        廣告・Advertisement
+      </div>
+      <div id="google-ad-slot-container" class="min-h-[60px] sm:min-h-[90px] flex items-center justify-center overflow-hidden rounded-xl">
+        <!-- AdSense <ins class="adsbygoogle"> 或預覽佔位框由 initGoogleAdSense() 自動載入 -->
+      </div>
+    </div>
+  </footer>
 
   <!-- ==================== 貼紙簿彈窗 ==================== -->
   <div id="sticker-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
@@ -1963,11 +1982,73 @@
     }
 
     // =========================================================================
-    // 12. 初始化首頁元件
+    // 12. Google AdSense 底部橫幅載入器（預設啟用兒童保護標籤 COPPA / TFAT）
+    // =========================================================================
+    const ADSENSE_CONFIG = {
+      // 申請 Google AdSense 後，將下方換成你的 Publisher ID 與橫幅廣告單元 Slot ID：
+      client: 'ca-pub-XXXXXXXXXXXXXXXX',
+      slot: 'XXXXXXXXXX',
+      childDirected: true // data-tag-for-age-treatment="1"（關閉個人化追蹤廣告，符合 5 歲兒童網頁規範）
+    };
+
+    function initGoogleAdSense() {
+      const container = document.getElementById('google-ad-slot-container');
+      if (!container) return;
+
+      const isConfigured =
+        ADSENSE_CONFIG.client &&
+        ADSENSE_CONFIG.client.startsWith('ca-pub-') &&
+        !ADSENSE_CONFIG.client.includes('XXXX') &&
+        ADSENSE_CONFIG.slot &&
+        !ADSENSE_CONFIG.slot.includes('XXXX');
+
+      if (!isConfigured) {
+        container.innerHTML = `
+          <div class="w-full py-3 px-4 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/80 text-slate-500 text-xs sm:text-sm font-bold">
+            📢 Google AdSense 底部橫幅廣告位置（填入 <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">ca-pub-...</code> 及 Slot ID 後自動顯示正式廣告）
+          </div>
+        `;
+        return;
+      }
+
+      // 動態載入官方 AdSense 腳本
+      if (!document.querySelector('script[data-adsense-loader]')) {
+        const script = document.createElement('script');
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        script.dataset.adsenseLoader = '1';
+        script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(ADSENSE_CONFIG.client)}`;
+        document.head.appendChild(script);
+      }
+
+      container.innerHTML = '';
+      const ins = document.createElement('ins');
+      ins.className = 'adsbygoogle';
+      ins.style.display = 'block';
+      ins.style.width = '100%';
+      ins.setAttribute('data-ad-client', ADSENSE_CONFIG.client);
+      ins.setAttribute('data-ad-slot', ADSENSE_CONFIG.slot);
+      ins.setAttribute('data-ad-format', 'auto');
+      ins.setAttribute('data-full-width-responsive', 'true');
+      if (ADSENSE_CONFIG.childDirected) {
+        ins.setAttribute('data-tag-for-age-treatment', '1');
+      }
+      container.appendChild(ins);
+
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (err) {
+        console.warn('AdSense push skipped:', err);
+      }
+    }
+
+    // =========================================================================
+    // 13. 初始化首頁元件
     // =========================================================================
     function initApp() {
       applyLayoutMode();
       drawRandomQuestions();
+      initGoogleAdSense();
 
       const renderAvatars = () => {
         document.getElementById('avatar-picker').innerHTML = AVATARS.map(av => `
