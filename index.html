@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="google-adsense-account" content="ca-pub-9733417337373745" />
   <title>數學小島大冒險 — 2026 K2 數學及奧數闖關樂園（240 題隨機抽題版）</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9733417337373745" crossorigin="anonymous"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/data/questions_240.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -197,7 +199,7 @@
         </div>
         <div>
           <div class="font-black text-slate-800 text-base sm:text-xl leading-tight">數學小島大冒險</div>
-          <div class="text-xs font-bold text-sky-600">240 題庫・隨機抽題・逐題廣東話</div>
+          <div class="text-xs font-bold text-sky-600">240 題庫・隨機抽題・親子互動版</div>
         </div>
       </button>
 
@@ -206,11 +208,6 @@
         <!-- 版面切換（自動 / iPhone / iPad / 電腦） -->
         <button id="btn-layout-mode" onclick="cycleLayoutMode()" title="切換 iPhone / iPad / 電腦版面" class="game-btn min-h-[44px] px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-black border-2 bg-sky-50 border-sky-300 text-sky-900">
           📱 版面: 自動
-        </button>
-
-        <!-- 自動讀題 -->
-        <button id="btn-auto-read" onclick="toggleAutoRead()" class="game-btn min-h-[44px] px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-black border-2 bg-emerald-100 border-emerald-300 text-emerald-800">
-          🔊 讀題: 開
         </button>
 
         <!-- 音效開關 -->
@@ -223,8 +220,8 @@
           📒 貼紙 (<span id="header-sticker-count">0</span>/4)
         </button>
 
-        <!-- 家長／語音設定按鈕 -->
-        <button onclick="openSettingsModal()" aria-label="語音及家長設定" class="game-btn min-h-[44px] px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-black border-2 bg-purple-100 border-purple-300 text-purple-900">
+        <!-- 家長／版面設定按鈕 -->
+        <button onclick="openSettingsModal()" aria-label="版面及家長設定" class="game-btn min-h-[44px] px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-black border-2 bg-purple-100 border-purple-300 text-purple-900">
           ⚙️ 設定
         </button>
       </div>
@@ -251,7 +248,7 @@
           數學小島大冒險
         </h1>
         <p class="text-sky-700 font-bold text-sm sm:text-lg mt-2">
-          2026 K2 12 大核心題型（240 題庫）・逐題廣東話語音發問
+          2026 K2 12 大核心題型（240 題庫）・親子共讀互動闖關
         </p>
       </div>
 
@@ -289,7 +286,7 @@
           <ul class="text-sm sm:text-base font-bold text-emerald-900/85 space-y-1">
             <li>🎲 12 大題型隨機抽題・每次都有新驚喜</li>
             <li>⭐ 答啱即時派星星、彩紙慶祝</li>
-            <li>🔊 逐題獨立廣東話發問 + 博士貼士</li>
+            <li>💡 清晰大字題目 + 數數博士解題貼士</li>
           </ul>
         </button>
 
@@ -305,7 +302,7 @@
           <h2 class="text-2xl sm:text-3xl font-black text-orange-950 mb-2">模擬比賽模式</h2>
           <ul class="text-sm sm:text-base font-bold text-orange-900/85 space-y-1">
             <li>⏱️ 柔和進度條計時・還原比賽節奏</li>
-            <li>🔊 每題獨立語音讀題最多播 <strong>2 次</strong></li>
+            <li>🎯 涵蓋 4 大範疇 12 款核心題型</li>
             <li>📑 摺角記號 + 2 分鐘複檢清單</li>
           </ul>
         </button>
@@ -397,28 +394,18 @@
               </button>
             </div>
 
-            <!-- 貓頭鷹博士廣東話發問區 -->
+            <!-- 貓頭鷹博士題目區 -->
             <div class="flex flex-col sm:flex-row lg:flex-col items-center sm:items-start lg:items-center gap-3.5 mb-4 bg-gradient-to-r from-sky-50 to-amber-50 rounded-3xl p-3.5 sm:p-5 border-3 border-sky-200">
               <div class="mascot-bob w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-full bg-white border-3 border-amber-200 p-1 shadow-sm overflow-hidden flex items-center justify-center">
                 <img src="assets/images/mascot-owl.jpg" alt="數數博士" class="w-full h-full object-contain img-blend" />
               </div>
               <div class="flex-1 text-center sm:text-left lg:text-center w-full">
-                <p id="q-prompt" class="text-base sm:text-xl font-black text-slate-800 leading-relaxed mb-3.5 break-words"></p>
+                <p id="q-prompt" class="text-base sm:text-xl font-black text-slate-800 leading-relaxed mb-2 break-words"></p>
                 <div class="flex flex-wrap items-center justify-center sm:justify-start lg:justify-center gap-2.5">
-                  <button
-                    id="btn-speak"
-                    onclick="speakCurrentQuestion(false)"
-                    class="game-btn pulse-ring min-h-[52px] flex items-center gap-2 px-5 py-3 rounded-3xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-black text-base sm:text-lg shadow-lg disabled:opacity-45 disabled:animate-none"
-                  >
-                    <span class="text-xl">🔊</span>
-                    <span>聽呢題</span>
-                    <span id="speak-icons" class="hidden ml-1 px-2 py-0.5 rounded-full bg-white/25 text-xs">🔊🔊</span>
-                  </button>
-
                   <button
                     id="btn-hint"
                     onclick="toggleHint()"
-                    class="hidden game-btn min-h-[52px] flex items-center gap-1.5 px-4 py-3 rounded-3xl bg-amber-100 hover:bg-amber-200 border-3 border-amber-300 text-amber-950 font-black text-sm sm:text-base"
+                    class="hidden game-btn min-h-[48px] flex items-center gap-1.5 px-4 py-2.5 rounded-3xl bg-amber-100 hover:bg-amber-200 border-3 border-amber-300 text-amber-950 font-black text-sm sm:text-base mt-1.5"
                   >
                     <span class="text-lg">💡</span> 貼士
                   </button>
@@ -564,11 +551,11 @@
     </div>
   </div>
 
-  <!-- ==================== 家長與 Gemini 語音設定彈窗 ==================== -->
+  <!-- ==================== 版面設定彈窗 ==================== -->
   <div id="settings-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-[2.2rem] shadow-2xl max-w-lg w-full p-6 sm:p-8 border-4 border-purple-200 max-h-[90vh] overflow-y-auto">
-      <h3 class="text-2xl font-black text-purple-900 mb-2">⚙️ 版面與語音設定</h3>
-      <p class="text-xs sm:text-sm font-bold text-slate-500 mb-4">網頁輕量版免下載大型音檔，直接採用瀏覽器內建廣東話語音（Web Speech API）或選填即時 Gemini API 讀出每條題目內容。</p>
+      <h3 class="text-2xl font-black text-purple-900 mb-2">⚙️ 版面設定</h3>
+      <p class="text-xs sm:text-sm font-bold text-slate-500 mb-4">可按使用裝置自由切換最合適的觸控及顯示版面（自動偵測、iPhone、iPad 或電腦雙欄模式）。</p>
 
       <div class="space-y-4 mb-6">
         <!-- 裝置版面選擇 -->
@@ -579,32 +566,6 @@
             <button onclick="setLayoutMode('iphone')" data-layout-opt="iphone" class="layout-opt-btn game-btn py-2 px-2 rounded-xl text-xs font-black border-2 bg-white border-indigo-200 text-indigo-900">iPhone</button>
             <button onclick="setLayoutMode('ipad')" data-layout-opt="ipad" class="layout-opt-btn game-btn py-2 px-2 rounded-xl text-xs font-black border-2 bg-white border-indigo-200 text-indigo-900">iPad</button>
             <button onclick="setLayoutMode('desktop')" data-layout-opt="desktop" class="layout-opt-btn game-btn py-2 px-2 rounded-xl text-xs font-black border-2 bg-white border-indigo-200 text-indigo-900">💻 電腦</button>
-          </div>
-        </div>
-
-        <!-- 語速切換 -->
-        <div class="p-3.5 rounded-2xl bg-sky-50 border-2 border-sky-200 flex items-center justify-between gap-3">
-          <span class="font-black text-sky-900 text-base">說話速度</span>
-          <button id="btn-speed" onclick="toggleSpeechSpeed()" class="game-btn px-4 py-2 rounded-xl text-sm font-black border-2 bg-white border-sky-300 text-sky-800">
-            🐢 慢速 (小朋友)
-          </button>
-        </div>
-
-        <!-- 系統備援廣東話語音選擇器 -->
-        <div class="p-3.5 rounded-2xl bg-purple-50 border-2 border-purple-200">
-          <label for="voice-select" class="block font-black text-purple-900 text-sm mb-2">備援系統廣東話語音（Web Speech API）</label>
-          <select id="voice-select" onchange="onVoiceChange()" class="w-full px-3 py-2.5 rounded-xl text-sm font-bold border-2 border-purple-200 bg-white text-purple-900 focus:outline-none">
-            <option value="">載入廣東話語音中...</option>
-          </select>
-        </div>
-
-        <!-- 選填：即時 Gemini TTS API Key -->
-        <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-200">
-          <label for="gemini-key-input" class="block font-black text-amber-900 text-sm mb-1">選填：即時 Gemini LLM 配音 API Key</label>
-          <p class="text-xs font-bold text-amber-800/80 mb-2">預設使用裝置內建廣東話語音（免設定）；家長亦可選填 Gemini API Key（僅儲存於本機瀏覽器）啟用即時 AI 廣東話配音。</p>
-          <div class="flex gap-2">
-            <input id="gemini-key-input" type="password" placeholder="AIza..." class="flex-1 px-3 py-2 rounded-xl border-2 border-amber-300 bg-white text-sm font-bold" />
-            <button onclick="saveGeminiKey()" class="game-btn px-4 py-2 rounded-xl bg-amber-500 text-white font-black text-sm">儲存</button>
           </div>
         </div>
       </div>
@@ -693,7 +654,7 @@
       avatarId: 'rabbit',
       mode: 'adventure',
       currentIdx: 0,
-      autoRead: true,
+      autoRead: false,
       slowSpeech: true,
       sfxEnabled: true,
       layoutMode: localStorage.getItem('k2_layout_mode') || 'auto',
@@ -809,212 +770,17 @@
     }
 
     // =========================================================================
-    // 5. 逐題獨立 Gemini LLM 廣東話配音 + Web Speech 備援系統
+    // 5. 語音讀題已停用（保留輕量靜音樁函式以確保所有關卡流程順暢運作）
     // =========================================================================
-    let currentAudio = null;
-    const geminiAudioCache = {};
-    const HK_KEYWORDS = ['sinji', 'sin-ji', 'tracy', 'danny', 'hiugaai', 'hiumaan', 'wanlung', 'cantonese', '粵語', '香港'];
-
     function stopAllSpeech() {
-      if (currentAudio) {
-        currentAudio.pause();
-        currentAudio.currentTime = 0;
-        currentAudio = null;
-      }
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
     }
 
-    function populateVoices() {
-      if (!('speechSynthesis' in window)) return;
-      const select = document.getElementById('voice-select');
-      const allVoices = window.speechSynthesis.getVoices();
-      if (!allVoices.length) return;
-
-      const zhVoices = allVoices.filter(v =>
-        v.lang.toLowerCase().includes('zh') ||
-        v.lang.toLowerCase().includes('yue') ||
-        HK_KEYWORDS.some(k => v.name.toLowerCase().includes(k))
-      );
-
-      const scoreVoice = (v) => {
-        const lang = v.lang.toLowerCase();
-        const name = v.name.toLowerCase();
-        if (lang === 'zh-hk' || lang === 'yue-hk' || lang === 'zh_hk') return 100;
-        if (HK_KEYWORDS.some(k => name.includes(k))) return 95;
-        if (lang.includes('zh-tw')) return 40;
-        if (lang.includes('zh-cn')) return 20;
-        return 10;
-      };
-
-      const list = zhVoices.length ? zhVoices : allVoices.slice(0, 10);
-      list.sort((a, b) => scoreVoice(b) - scoreVoice(a));
-
-      select.innerHTML = list.map(v => {
-        const isHK = scoreVoice(v) >= 95;
-        return `<option value="${v.voiceURI}">${isHK ? '🇭🇰 ' : ''}${v.name} (${v.lang})</option>`;
-      }).join('');
-
-      if (state.selectedVoiceURI && list.some(v => v.voiceURI === state.selectedVoiceURI)) {
-        select.value = state.selectedVoiceURI;
-      } else if (list.length) {
-        state.selectedVoiceURI = list[0].voiceURI;
-        select.value = state.selectedVoiceURI;
-      }
-    }
-    if ('speechSynthesis' in window) {
-      populateVoices();
-      window.speechSynthesis.onvoiceschanged = populateVoices;
-    }
-
-    function speakWebSpeech(text) {
-      if (!('speechSynthesis' in window)) return;
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'zh-HK';
-      utter.rate = state.slowSpeech ? 0.82 : 1.0;
-      utter.pitch = 1.08;
-      const allVoices = window.speechSynthesis.getVoices();
-      const voice = allVoices.find(v => v.voiceURI === state.selectedVoiceURI);
-      if (voice) {
-        utter.voice = voice;
-        utter.lang = voice.lang;
-      }
-      window.speechSynthesis.speak(utter);
-    }
-
-    function pcmBase64ToWavUrl(base64Pcm, sampleRate = 24000) {
-      const bin = atob(base64Pcm);
-      const len = bin.length;
-      const buf = new ArrayBuffer(44 + len);
-      const view = new DataView(buf);
-      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
-      writeStr(0, 'RIFF');
-      view.setUint32(4, 36 + len, true);
-      writeStr(8, 'WAVE');
-      writeStr(12, 'fmt ');
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, 1, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate * 2, true);
-      view.setUint16(32, 2, true);
-      view.setUint16(34, 16, true);
-      writeStr(36, 'data');
-      view.setUint32(40, len, true);
-      const bytes = new Uint8Array(buf, 44);
-      for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
-      return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
-    }
-
-    async function speakWithGeminiLive(text, cacheKey) {
-      if (!state.geminiApiKey) return false;
-      try {
-        let url = geminiAudioCache[cacheKey];
-        if (!url) {
-          const resp = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`,
-            {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                contents: [{
-                  parts: [{
-                    text: `請用親切、溫暖、活潑嘅香港廣東話語氣，好似幼稚園老師同 5 歲小朋友講故事咁讀出以下句子：${text}`
-                  }]
-                }],
-                generationConfig: {
-                  responseModalities: ['AUDIO'],
-                  speechConfig: {
-                    voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Aoede' } }
-                  }
-                }
-              })
-            }
-          );
-          if (!resp.ok) return false;
-          const data = await resp.json();
-          const b64 = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
-          if (!b64) return false;
-          url = pcmBase64ToWavUrl(b64, 24000);
-          geminiAudioCache[cacheKey] = url;
-        }
-        const audio = new Audio(url);
-        audio.playbackRate = state.slowSpeech ? 0.86 : 1.0;
-        currentAudio = audio;
-        await audio.play();
-        return true;
-      } catch {
-        return false;
-      }
-    }
-
-    async function playVoiceClip(clipId, fallbackText) {
-      stopAllSpeech();
-      if (!fallbackText) return;
-      if (state.geminiApiKey) {
-        const ok = await speakWithGeminiLive(fallbackText, clipId || fallbackText);
-        if (ok) return;
-      }
-      speakWebSpeech(fallbackText);
-    }
-
-    function speakCantonese(text, clipId = null) {
-      playVoiceClip(clipId, text);
-    }
-
-    function speakCurrentQuestion(isAuto) {
-      const q = QUESTIONS[state.currentIdx];
-      if (!q) return;
-      if (state.mode === 'exam') {
-        const used = state.speakUsed[q.id] || 0;
-        if (used >= 2) {
-          if (!isAuto) showToast('比賽模式下，每題錄音只可以播放 2 次㗎！');
-          return;
-        }
-        state.speakUsed[q.id] = used + 1;
-        updateSpeakUI();
-      }
-      // 關鍵：每一題都播放自己專屬嘅 clipId (例如 T1-05.wav) 及專屬廣東話台詞！
-      playVoiceClip(q.id, q.cantonese);
-    }
-
-    function updateSpeakUI() {
-      const q = QUESTIONS[state.currentIdx];
-      const btn = document.getElementById('btn-speak');
-      const icons = document.getElementById('speak-icons');
-      if (state.mode === 'exam' && q) {
-        const left = Math.max(0, 2 - (state.speakUsed[q.id] || 0));
-        icons.textContent = left === 2 ? '🔊🔊' : left === 1 ? '🔊' : '🔇';
-        icons.classList.remove('hidden');
-        btn.disabled = left === 0;
-      } else {
-        icons.classList.add('hidden');
-        btn.disabled = false;
-      }
-    }
-
-    function toggleAutoRead() {
-      playSFX('pop');
-      state.autoRead = !state.autoRead;
-      const btn = document.getElementById('btn-auto-read');
-      btn.textContent = state.autoRead ? '🔊 讀題: 開' : '🔇 讀題: 關';
-      btn.className = `game-btn min-h-[44px] px-3 py-1.5 rounded-2xl text-xs sm:text-sm font-black border-2 ${
-        state.autoRead ? 'bg-emerald-100 border-emerald-300 text-emerald-800' : 'bg-slate-100 border-slate-300 text-slate-600'
-      }`;
-      if (!state.autoRead) stopAllSpeech();
-    }
-
-    function toggleSpeechSpeed() {
-      playSFX('pop');
-      state.slowSpeech = !state.slowSpeech;
-      document.getElementById('btn-speed').textContent = state.slowSpeech ? '🐢 慢速 (小朋友)' : '🐇 正常語速';
-    }
-
-    function onVoiceChange() {
-      state.selectedVoiceURI = document.getElementById('voice-select').value;
-      speakCantonese('你好呀小朋友，我係數數博士！');
-    }
+    function speakCantonese() {}
+    function speakCurrentQuestion() {}
+    function updateSpeakUI() {}
 
     function toggleSFX() {
       state.sfxEnabled = !state.sfxEnabled;
@@ -1025,19 +791,11 @@
 
     function openSettingsModal() {
       playSFX('pop');
-      document.getElementById('gemini-key-input').value = state.geminiApiKey;
       applyLayoutMode();
       document.getElementById('settings-modal').classList.remove('hidden');
     }
     function closeSettingsModal() {
       document.getElementById('settings-modal').classList.add('hidden');
-    }
-    function saveGeminiKey() {
-      const val = document.getElementById('gemini-key-input').value.trim();
-      state.geminiApiKey = val;
-      if (val) localStorage.setItem('k2_gemini_api_key', val);
-      else localStorage.removeItem('k2_gemini_api_key');
-      showToast(val ? '已儲存 Gemini API Key！' : '已清除 Gemini API Key');
     }
 
     // =========================================================================
@@ -1360,7 +1118,7 @@
       } else {
         playSFX('wrong');
         fb.className = 'mb-4 p-4 rounded-3xl border-4 bg-amber-100 border-amber-400 text-amber-900 text-center font-black text-lg sm:text-xl';
-        fb.innerHTML = '💪 差少少咋！加油呀，可以撳「🔊 聽呢題」或者「💡 貼士」再試多次！';
+        fb.innerHTML = '💪 差少少咋！加油呀，可以睇多次題目或者撳「💡 貼士」再試多次！';
         speakCantonese('加油呀，差少少咋，再試下啦！', 'wrong');
       }
     }
@@ -1985,9 +1743,10 @@
     // 12. Google AdSense 底部橫幅載入器（預設啟用兒童保護標籤 COPPA / TFAT）
     // =========================================================================
     const ADSENSE_CONFIG = {
-      // 申請 Google AdSense 後，將下方換成你的 Publisher ID 與橫幅廣告單元 Slot ID：
-      client: 'ca-pub-XXXXXXXXXXXXXXXX',
-      slot: 'XXXXXXXXXX',
+      // 已綁定你的 Google AdSense Publisher ID (來自 sirius2804.github.io/ads.txt)
+      client: 'ca-pub-9733417337373745',
+      // 網站通過 AdSense 審核後，如建立獨立橫幅廣告單元 (By ad unit)，可填入 10 位數 Slot ID：
+      slot: '',
       childDirected: true // data-tag-for-age-treatment="1"（關閉個人化追蹤廣告，符合 5 歲兒童網頁規範）
     };
 
@@ -1995,17 +1754,18 @@
       const container = document.getElementById('google-ad-slot-container');
       if (!container) return;
 
-      const isConfigured =
+      const hasValidClient =
         ADSENSE_CONFIG.client &&
         ADSENSE_CONFIG.client.startsWith('ca-pub-') &&
-        !ADSENSE_CONFIG.client.includes('XXXX') &&
+        !ADSENSE_CONFIG.client.includes('XXXX');
+      const hasValidSlot =
         ADSENSE_CONFIG.slot &&
-        !ADSENSE_CONFIG.slot.includes('XXXX');
+        /^\d+$/.test(ADSENSE_CONFIG.slot.trim());
 
-      if (!isConfigured) {
+      if (!hasValidClient || !hasValidSlot) {
         container.innerHTML = `
-          <div class="w-full py-3 px-4 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/80 text-slate-500 text-xs sm:text-sm font-bold">
-            📢 Google AdSense 底部橫幅廣告位置（填入 <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">ca-pub-...</code> 及 Slot ID 後自動顯示正式廣告）
+          <div class="w-full py-3 px-4 rounded-xl border-2 border-dashed border-slate-200 bg-slate-50/70 text-slate-400 text-xs font-bold">
+            Google AdSense 已連接（<code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">ca-pub-9733417337373745</code>）・待 Google 完成審核後將自動於此底部橫幅顯示廣告
           </div>
         `;
         return;
