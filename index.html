@@ -554,7 +554,7 @@
   <!-- ==================== 版面設定彈窗 ==================== -->
   <div id="settings-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-[2.2rem] shadow-2xl max-w-lg w-full p-6 sm:p-8 border-4 border-purple-200 max-h-[90vh] overflow-y-auto">
-      <h3 class="text-2xl font-black text-purple-900 mb-2">⚙️ 版面設定</h3>
+      <h3 onclick="handleSecretSettingsTap()" class="text-2xl font-black text-purple-900 mb-2 select-none cursor-default">⚙️ 版面設定</h3>
       <p class="text-xs sm:text-sm font-bold text-slate-500 mb-4">可按使用裝置自由切換最合適的觸控及顯示版面（自動偵測、iPhone、iPad 或電腦雙欄模式）。</p>
 
       <div class="space-y-4 mb-6">
@@ -572,6 +572,175 @@
 
       <div class="text-center">
         <button onclick="closeSettingsModal()" class="game-btn min-h-[52px] px-8 py-3 rounded-2xl bg-purple-600 text-white font-black text-lg">完成並關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 隱藏管理員登入彈窗 ==================== -->
+  <div id="admin-login-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-[2.2rem] shadow-2xl max-w-md w-full p-6 sm:p-8 border-4 border-slate-300">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-11 h-11 rounded-2xl bg-slate-800 text-white flex items-center justify-center text-xl shadow">🔐</span>
+          <div>
+            <h3 class="text-xl sm:text-2xl font-black text-slate-800">管理員數據登入</h3>
+            <p class="text-xs font-bold text-slate-500">僅限授權管理員檢視流量及熱門數據</p>
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="submitAdminLogin(event)" class="space-y-4">
+        <div>
+          <label for="admin-user-input" class="block text-xs sm:text-sm font-black text-slate-700 mb-1.5">管理員帳號 (Admin Account)</label>
+          <input
+            id="admin-user-input"
+            type="text"
+            autocomplete="username"
+            required
+            placeholder="輸入管理員帳號"
+            class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none text-base font-bold text-slate-800 bg-slate-50"
+          />
+        </div>
+        <div>
+          <label for="admin-pass-input" class="block text-xs sm:text-sm font-black text-slate-700 mb-1.5">管理員密碼 (Password)</label>
+          <div class="relative">
+            <input
+              id="admin-pass-input"
+              type="password"
+              autocomplete="current-password"
+              required
+              placeholder="輸入管理員密碼"
+              class="w-full px-4 py-3 pr-16 rounded-2xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none text-base font-bold text-slate-800 bg-slate-50"
+            />
+            <button
+              type="button"
+              onclick="toggleAdminPasswordVisibility()"
+              id="btn-toggle-admin-pw"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-xl text-xs font-black text-slate-500 hover:bg-slate-200/70"
+            >
+              顯示
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-login-error" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-bold text-center"></div>
+
+        <div class="flex gap-2.5 pt-1">
+          <button type="button" onclick="closeAdminLoginModal()" class="game-btn flex-1 min-h-[48px] py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black text-base">
+            取消
+          </button>
+          <button type="submit" id="btn-admin-submit" class="game-btn flex-1 min-h-[48px] py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-black text-base shadow">
+            登入查看
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 網站流量計與熱門數據儀表板彈窗 ==================== -->
+  <div id="analytics-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-[2.2rem] shadow-2xl max-w-3xl w-full p-5 sm:p-8 border-4 border-sky-200 max-h-[92vh] overflow-y-auto">
+      <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-black mb-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="analytics-sync-badge">全球雲端即時同步統計</span>
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-black text-slate-800">📊 網站流量計與熱門數據分析</h3>
+          <p class="text-xs sm:text-sm font-bold text-slate-500 mt-0.5">自動收集全站訪客瀏覽量、最受歡迎關卡／模式／角色、使用裝置及答題表現，供日後優化參考。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="refreshAnalyticsDashboard(true)" class="game-btn px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 text-sky-800 font-black text-xs sm:text-sm">
+            🔄 刷新
+          </button>
+          <button onclick="exportAnalyticsCSV()" class="game-btn px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs sm:text-sm shadow">
+            📥 匯出 CSV
+          </button>
+          <button onclick="logoutAdminAnalytics()" class="game-btn px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-200 text-rose-700 font-black text-xs sm:text-sm">
+            🔒 登出
+          </button>
+        </div>
+      </div>
+
+      <!-- 1. 四大核心 KPI 指標 -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+        <div class="p-3.5 rounded-2xl bg-sky-50 border-2 border-sky-200 text-center">
+          <div class="text-xs font-black text-sky-700 mb-1">👁️ 總進站瀏覽</div>
+          <div id="stat-kpi-views" class="text-2xl sm:text-3xl font-black text-sky-950">--</div>
+          <div class="text-[11px] font-bold text-sky-600/80 mt-0.5">累積開啟網頁次數</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-indigo-50 border-2 border-indigo-200 text-center">
+          <div class="text-xs font-black text-indigo-700 mb-1">👤 獨立訪客裝置</div>
+          <div id="stat-kpi-uv" class="text-2xl sm:text-3xl font-black text-indigo-950">--</div>
+          <div class="text-[11px] font-bold text-indigo-600/80 mt-0.5">不重複瀏覽器估算</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-200 text-center">
+          <div class="text-xs font-black text-amber-800 mb-1">🏆 完成整輪遊戲</div>
+          <div id="stat-kpi-completions" class="text-2xl sm:text-3xl font-black text-amber-950">--</div>
+          <div id="stat-kpi-completion-rate" class="text-[11px] font-bold text-amber-700/85 mt-0.5">完賽率 --%</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-200 text-center">
+          <div class="text-xs font-black text-emerald-800 mb-1">⭐ 整體答題正確率</div>
+          <div id="stat-kpi-accuracy" class="text-2xl sm:text-3xl font-black text-emerald-950">--%</div>
+          <div id="stat-kpi-attempts" class="text-[11px] font-bold text-emerald-700/85 mt-0.5">共 -- 次作答</div>
+        </div>
+      </div>
+
+      <!-- 2. 最受歡迎四大主題小島排行 & 遊戲模式偏好 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+        <div class="p-4 rounded-2xl bg-slate-50 border-2 border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-black text-slate-800 text-base">👑 最受歡迎主題小島排行</h4>
+            <span class="text-[11px] font-bold text-slate-400">按關卡遊玩次數</span>
+          </div>
+          <div id="stat-zones-list" class="space-y-2.5"></div>
+        </div>
+
+        <div class="space-y-4">
+          <!-- 遊戲模式偏好 -->
+          <div class="p-4 rounded-2xl bg-slate-50 border-2 border-slate-200">
+            <h4 class="font-black text-slate-800 text-base mb-2.5">🎮 最受歡迎遊戲模式</h4>
+            <div id="stat-modes-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- 訪客使用裝置分佈 -->
+          <div class="p-4 rounded-2xl bg-slate-50 border-2 border-slate-200">
+            <h4 class="font-black text-slate-800 text-base mb-2.5">📱 訪客裝置分佈（手機 / iPad / 電腦）</h4>
+            <div id="stat-devices-list" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 小朋友最愛角色頭像 & 深度學習互動指標 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="p-4 rounded-2xl bg-amber-50/60 border-2 border-amber-200">
+          <h4 class="font-black text-amber-950 text-base mb-2.5">🐰 小朋友最愛角色小夥伴</h4>
+          <div id="stat-avatars-grid" class="grid grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-indigo-50/60 border-2 border-indigo-200">
+          <h4 class="font-black text-indigo-950 text-base mb-2.5">🔍 其他重要營運與學習指標</h4>
+          <div class="space-y-2 text-xs sm:text-sm font-bold text-slate-700">
+            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-indigo-100">
+              <span>👨‍👩‍👧 家長檢視備戰報告次數</span>
+              <strong id="stat-extra-reports" class="text-indigo-700 font-black text-base">--</strong>
+            </div>
+            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-indigo-100">
+              <span>💡 點擊「數數博士貼士」次數</span>
+              <strong id="stat-extra-hints" class="text-amber-700 font-black text-base">--</strong>
+            </div>
+            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-indigo-100">
+              <span>🎲 點擊「隨機換新題／再玩」次數</span>
+              <strong id="stat-extra-reshuffles" class="text-emerald-700 font-black text-base">--</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button onclick="closeAnalyticsModal()" class="game-btn min-h-[50px] px-10 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white font-black text-base sm:text-lg">
+          關閉統計面板
+        </button>
       </div>
     </div>
   </div>
@@ -862,22 +1031,28 @@
       state.playerName = document.getElementById('player-name').value.trim() || '小小冒險家';
       drawRandomQuestions();
       state.reviewTimeLeft = 120;
+      state.roundCompletedTracked = false;
       updateStickerCount();
+      trackEvent(mode === 'exam' ? 'mode_exam' : 'mode_adventure');
+      trackEvent(`avatar_${state.avatarId}`);
 
       if (mode === 'adventure') {
         renderAdventureMap();
         showView('view-map');
-        if (state.autoRead) speakCantonese(`歡迎${state.playerName}嚟到數學小島！揀一個關卡開始大冒險啦！`, 'welcome');
       } else {
         state.currentIdx = 0;
         showView('view-play');
+        const firstQ = QUESTIONS[0];
+        if (firstQ) trackEvent(`zone_${firstQ.zoneId}`);
         renderCurrentLevel();
       }
     }
 
     function reshuffleAllQuestions() {
       playSFX('pop');
+      trackEvent('reshuffles');
       drawRandomQuestions();
+      state.roundCompletedTracked = false;
       updateStickerCount();
       renderAdventureMap();
       showToast('已從 240 題庫隨機抽出一批全新題目！');
@@ -885,8 +1060,10 @@
 
     function playAnotherRound() {
       playSFX('pop');
+      trackEvent('reshuffles');
       drawRandomQuestions();
       state.reviewTimeLeft = 120;
+      state.roundCompletedTracked = false;
       updateStickerCount();
       if (state.mode === 'adventure') {
         renderAdventureMap();
@@ -900,6 +1077,7 @@
 
     function swapCurrentQuestion() {
       playSFX('pop');
+      trackEvent('reshuffles');
       const cur = QUESTIONS[state.currentIdx];
       if (!cur) return;
       const nextQ = pickRandomForType(cur.typeNum, cur.id);
@@ -956,6 +1134,8 @@
     function openLevel(idx) {
       playSFX('pop');
       state.currentIdx = idx;
+      const q = QUESTIONS[idx];
+      if (q && q.zoneId) trackEvent(`zone_${q.zoneId}`);
       showView('view-play');
       renderCurrentLevel();
     }
@@ -1060,7 +1240,10 @@
 
     function toggleHint() {
       playSFX('pop');
-      document.getElementById('hint-box').classList.toggle('hidden');
+      const box = document.getElementById('hint-box');
+      const willShow = box.classList.contains('hidden');
+      box.classList.toggle('hidden');
+      if (willShow) trackEvent('hints_used');
     }
 
     function toggleDogEar() {
@@ -1108,18 +1291,18 @@
       fb.classList.remove('hidden');
 
       if (ok) {
+        if (!state.stars[q.id]) trackEvent('ans_correct');
         state.stars[q.id] = true;
         updateStickerCount();
         playSFX('correct');
         launchConfetti();
         fb.className = 'mb-4 p-4 rounded-3xl border-4 bg-emerald-100 border-emerald-400 text-emerald-900 text-center font-black text-lg sm:text-xl star-pop';
         fb.innerHTML = '⭐ 好叻呀！答啱過關喇！獲得 1 粒閃亮星星！';
-        speakCantonese('好叻呀！答啱過關喇！', 'correct');
       } else {
+        trackEvent('ans_wrong');
         playSFX('wrong');
         fb.className = 'mb-4 p-4 rounded-3xl border-4 bg-amber-100 border-amber-400 text-amber-900 text-center font-black text-lg sm:text-xl';
         fb.innerHTML = '💪 差少少咋！加油呀，可以睇多次題目或者撳「💡 貼士」再試多次！';
-        speakCantonese('加油呀，差少少咋，再試下啦！', 'wrong');
       }
     }
 
@@ -1629,7 +1812,15 @@
     function finishExamAndCelebrate() {
       closeSubmitModal();
       clearTimers();
-      QUESTIONS.forEach(q => { if (gradeQuestion(q)) state.stars[q.id] = true; });
+      let correctCount = 0;
+      QUESTIONS.forEach(q => {
+        if (gradeQuestion(q)) {
+          state.stars[q.id] = true;
+          correctCount++;
+        }
+      });
+      if (correctCount > 0) trackEvent('ans_correct');
+      if (correctCount < QUESTIONS.length) trackEvent('ans_wrong');
       updateStickerCount();
       openVictoryScreen();
     }
@@ -1681,11 +1872,15 @@
       showView('view-victory');
       playSFX('victory');
       launchConfetti();
-      if (state.autoRead) speakCantonese(`恭喜${state.playerName}完成數學小島大冒險！你一共拎到${score}粒星星，好叻呀！`, 'victory');
+      if (!state.roundCompletedTracked) {
+        state.roundCompletedTracked = true;
+        trackEvent('rounds_completed');
+      }
     }
 
     function openParentReport() {
       playSFX('pop');
+      trackEvent('parent_reports');
       let total = 0;
       const stats = {
         '數': { c: 0, t: 0, bar: 'bg-sky-500' },
@@ -1803,12 +1998,502 @@
     }
 
     // =========================================================================
-    // 13. 初始化首頁元件
+    // 13. 隱藏版全球雲端流量計 + 管理員 SHA-256 密碼驗證系統
+    // =========================================================================
+    const ANALYTICS_NAMESPACE = 'sirius2804-k2-math-island';
+    const ANALYTICS_API_BASE = 'https://abacus.jasoncameron.dev';
+    const LOCAL_STATS_KEY = 'k2_math_island_analytics_v1';
+
+    // 管理員驗證雜湊（僅儲存 Salted SHA-256 雜湊值，絕不將明文密碼寫入程式碼）
+    const ADMIN_AUTH_SALT = 'ce40a2210edef6dc0f0ab3a4c5418761';
+    const ADMIN_AUTH_HASH = '3593bee7fc7dffecae279d96ce9d68d25ebca6a8fd29bc9d7c3c3492c826cc52';
+    const ADMIN_SESSION_KEY = 'k2_math_island_admin_session_v1';
+
+    const ANALYTICS_KEYS = [
+      'page_loads', 'unique_visitors', 'rounds_completed', 'parent_reports',
+      'mode_adventure', 'mode_exam',
+      'zone_num', 'zone_meas', 'zone_geo', 'zone_logic',
+      'avatar_rabbit', 'avatar_bear', 'avatar_cat', 'avatar_dino',
+      'dev_phone', 'dev_tablet', 'dev_desktop',
+      'ans_correct', 'ans_wrong', 'hints_used', 'reshuffles'
+    ];
+
+    let analyticsSnapshot = {};
+    let lastAnalyticsFetchTs = 0;
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+    let failedAdminAttempts = 0;
+    let adminLockUntil = 0;
+
+    // Pure-JS SHA-256 fallback (for non-HTTPS file:// previews) + Web Crypto SHA-256
+    function sha256Fallback(ascii) {
+      const rightRotate = (value, amount) => (value >>> amount) | (value << (32 - amount));
+      const mathPow = Math.pow;
+      const maxWord = mathPow(2, 32);
+      let result = '';
+      const words = [];
+      const asciiBitLength = ascii.length * 8;
+      let hash = [];
+      const k = [];
+      let primeCounter = 0;
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      ascii += '\x80';
+      while ((ascii.length % 64) - 56) ascii += '\x00';
+      for (let i = 0; i < ascii.length; i++) {
+        const j = ascii.charCodeAt(i);
+        words[i >> 2] |= j << (((3 - i) % 4) * 8);
+      }
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, (j += 16));
+        const oldHash = hash.slice(0);
+        for (let i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 =
+            hash[7] +
+            (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+            ((e & hash[5]) ^ (~e & hash[6])) +
+            k[i] +
+            (w[i] =
+              i < 16
+                ? w[i]
+                : (w[i - 16] +
+                    (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                    w[i - 7] +
+                    (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+                  0);
+          const temp2 =
+            (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+            ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+          hash.pop();
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += (b < 16 ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function computeSha256Hex(str) {
+      if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+        try {
+          const buf = new TextEncoder().encode(str);
+          const digest = await window.crypto.subtle.digest('SHA-256', buf);
+          return Array.from(new Uint8Array(digest))
+            .map(b => b.toString(16).padStart(2, '0'))
+            .join('');
+        } catch {}
+      }
+      const utf8Binary = unescape(encodeURIComponent(str));
+      return sha256Fallback(utf8Binary);
+    }
+
+    function isAdminAuthenticated() {
+      try {
+        return sessionStorage.getItem(ADMIN_SESSION_KEY) === ADMIN_AUTH_HASH;
+      } catch {
+        return false;
+      }
+    }
+
+    function openAdminGate() {
+      closeSettingsModal();
+      if (isAdminAuthenticated()) {
+        openAnalyticsModal();
+        return;
+      }
+      document.getElementById('admin-login-error').classList.add('hidden');
+      document.getElementById('admin-pass-input').value = '';
+      document.getElementById('admin-login-modal').classList.remove('hidden');
+      setTimeout(() => {
+        const userField = document.getElementById('admin-user-input');
+        if (userField) userField.focus();
+      }, 60);
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('admin-login-modal').classList.add('hidden');
+    }
+
+    function toggleAdminPasswordVisibility() {
+      const inp = document.getElementById('admin-pass-input');
+      const btn = document.getElementById('btn-toggle-admin-pw');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.textContent = '隱藏';
+      } else {
+        inp.type = 'password';
+        btn.textContent = '顯示';
+      }
+    }
+
+    async function submitAdminLogin(event) {
+      event.preventDefault();
+      const errEl = document.getElementById('admin-login-error');
+      const now = Date.now();
+      if (now < adminLockUntil) {
+        const waitSec = Math.ceil((adminLockUntil - now) / 1000);
+        errEl.textContent = `嘗試次數過多，請等候 ${waitSec} 秒後再試。`;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const username = (document.getElementById('admin-user-input').value || '').trim().toLowerCase();
+      const password = document.getElementById('admin-pass-input').value || '';
+      const digest = await computeSha256Hex(`${ADMIN_AUTH_SALT}:${username}:${password}`);
+
+      if (digest === ADMIN_AUTH_HASH) {
+        failedAdminAttempts = 0;
+        try { sessionStorage.setItem(ADMIN_SESSION_KEY, ADMIN_AUTH_HASH); } catch {}
+        closeAdminLoginModal();
+        playSFX('correct');
+        openAnalyticsModal();
+      } else {
+        failedAdminAttempts++;
+        playSFX('wrong');
+        if (failedAdminAttempts >= 5) {
+          adminLockUntil = Date.now() + 30000;
+          failedAdminAttempts = 0;
+          errEl.textContent = '帳號或密碼錯誤次數過多，已暫時鎖定 30 秒。';
+        } else {
+          errEl.textContent = '管理員帳號或密碼不正確，請重新輸入。';
+        }
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function logoutAdminAnalytics() {
+      playSFX('pop');
+      try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch {}
+      closeAnalyticsModal();
+      if (window.location.hash === '#admin') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      showToast('已登出管理員統計模式');
+    }
+
+    function handleSecretSettingsTap() {
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        openAdminGate();
+        return;
+      }
+      secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 2200);
+    }
+
+    function initAdminTriggers() {
+      const checkUrlAdminTrigger = () => {
+        const params = new URLSearchParams(window.location.search);
+        if (window.location.hash === '#admin' || params.get('admin') === '1') {
+          openAdminGate();
+        }
+      };
+      window.addEventListener('hashchange', checkUrlAdminTrigger);
+      window.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+          e.preventDefault();
+          openAdminGate();
+        }
+      });
+      checkUrlAdminTrigger();
+    }
+
+    function loadLocalStats() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_STATS_KEY) || '{}') || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveLocalStat(key, val) {
+      const store = loadLocalStats();
+      store[key] = Math.max(Number(store[key] || 0), Number(val || 0));
+      try {
+        localStorage.setItem(LOCAL_STATS_KEY, JSON.stringify(store));
+      } catch {}
+    }
+
+    function bumpLocalStat(key) {
+      const store = loadLocalStats();
+      const next = Number(store[key] || 0) + 1;
+      store[key] = next;
+      try {
+        localStorage.setItem(LOCAL_STATS_KEY, JSON.stringify(store));
+      } catch {}
+      return next;
+    }
+
+    async function trackEvent(key) {
+      const localVal = bumpLocalStat(key);
+      analyticsSnapshot[key] = Math.max(Number(analyticsSnapshot[key] || 0), localVal);
+      try {
+        const resp = await fetch(`${ANALYTICS_API_BASE}/hit/${ANALYTICS_NAMESPACE}/${encodeURIComponent(key)}`, {
+          method: 'GET',
+          mode: 'cors',
+          cache: 'no-store'
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          if (typeof data.value === 'number') {
+            saveLocalStat(key, data.value);
+            analyticsSnapshot[key] = Math.max(data.value, localVal);
+            return analyticsSnapshot[key];
+          }
+        }
+      } catch {
+        // 離線或阻擋廣告外掛時自動降級使用本機統計，不影響遊戲體驗
+      }
+      return analyticsSnapshot[key];
+    }
+
+    async function readCounterValue(key) {
+      const localStore = loadLocalStats();
+      const localVal = Number(localStore[key] || 0);
+      try {
+        const resp = await fetch(`${ANALYTICS_API_BASE}/get/${ANALYTICS_NAMESPACE}/${encodeURIComponent(key)}`, {
+          method: 'GET',
+          mode: 'cors',
+          cache: 'no-store'
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          if (typeof data.value === 'number') {
+            const merged = Math.max(data.value, localVal);
+            saveLocalStat(key, merged);
+            return { val: merged, cloud: true };
+          }
+        }
+      } catch {}
+      return { val: localVal, cloud: false };
+    }
+
+    function detectVisitorDeviceKey() {
+      const ua = navigator.userAgent || '';
+      const isIPad = /iPad/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      const isTablet = isIPad || /Tablet|PlayBook|Silk/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua));
+      if (isTablet) return 'dev_tablet';
+      if (/Mobi|iPhone|iPod|Android/i.test(ua) || window.innerWidth < 640) return 'dev_phone';
+      return 'dev_desktop';
+    }
+
+    async function initTrafficTracker() {
+      // 背景靜默收集流量（前台完全隱藏，不向一般訪客顯示任何統計按鈕或數字）
+      trackEvent('page_loads');
+
+      if (!localStorage.getItem('k2_uv_counted_v1')) {
+        try { localStorage.setItem('k2_uv_counted_v1', '1'); } catch {}
+        trackEvent('unique_visitors');
+      }
+
+      if (!sessionStorage.getItem('k2_dev_counted_v1')) {
+        try { sessionStorage.setItem('k2_dev_counted_v1', '1'); } catch {}
+        trackEvent(detectVisitorDeviceKey());
+      }
+    }
+
+    function openAnalyticsModal() {
+      if (!isAdminAuthenticated()) {
+        openAdminGate();
+        return;
+      }
+      playSFX('pop');
+      document.getElementById('analytics-modal').classList.remove('hidden');
+      refreshAnalyticsDashboard(false);
+    }
+
+    function closeAnalyticsModal() {
+      document.getElementById('analytics-modal').classList.add('hidden');
+    }
+
+    async function refreshAnalyticsDashboard(force = false) {
+      const now = Date.now();
+      const badge = document.getElementById('analytics-sync-badge');
+      if (force || now - lastAnalyticsFetchTs > 12000 || Object.keys(analyticsSnapshot).length < 10) {
+        if (badge) badge.textContent = '正在同步最新雲端數據...';
+        let cloudSuccess = false;
+        const results = await Promise.all(
+          ANALYTICS_KEYS.map(async k => {
+            const res = await readCounterValue(k);
+            if (res.cloud) cloudSuccess = true;
+            return [k, res.val];
+          })
+        );
+        results.forEach(([k, v]) => { analyticsSnapshot[k] = v; });
+        lastAnalyticsFetchTs = Date.now();
+        if (badge) {
+          badge.textContent = cloudSuccess ? '全球雲端即時同步統計（Live）' : '本機瀏覽器統計模式';
+        }
+      }
+      renderAnalyticsDashboardUI();
+    }
+
+    function renderBarList(items, accentBarClass) {
+      const total = items.reduce((acc, it) => acc + it.count, 0);
+      const maxVal = Math.max(...items.map(it => it.count), 0);
+      return items.map((it, idx) => {
+        const pct = total > 0 ? Math.round((it.count / total) * 100) : 0;
+        const isTop = idx === 0 && it.count > 0 && it.count === maxVal;
+        return `
+          <div class="bg-white p-2.5 rounded-xl border ${isTop ? 'border-amber-300 ring-2 ring-amber-100' : 'border-slate-200/80'}">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-black text-slate-800 mb-1">
+              <span class="flex items-center gap-1.5">
+                <span>${it.label}</span>
+                ${isTop && it.crown ? '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px]">👑 最受歡迎</span>' : ''}
+              </span>
+              <span class="text-slate-600">${it.count.toLocaleString()} 次 <span class="text-slate-400">(${pct}%)</span></span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${it.bar || accentBarClass} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAnalyticsDashboardUI() {
+      const s = (k) => Number(analyticsSnapshot[k] || 0);
+      const views = Math.max(s('page_loads'), 1);
+      const uv = Math.max(s('unique_visitors'), 1);
+      const completions = s('rounds_completed');
+      const totalStarts = s('mode_adventure') + s('mode_exam');
+      const compRate = totalStarts > 0 ? Math.min(100, Math.round((completions / totalStarts) * 100)) : 0;
+
+      const correct = s('ans_correct');
+      const wrong = s('ans_wrong');
+      const attempts = correct + wrong;
+      const accuracy = attempts > 0 ? Math.round((correct / attempts) * 100) : 0;
+
+      document.getElementById('stat-kpi-views').textContent = views.toLocaleString();
+      document.getElementById('stat-kpi-uv').textContent = uv.toLocaleString();
+      document.getElementById('stat-kpi-completions').textContent = completions.toLocaleString();
+      document.getElementById('stat-kpi-completion-rate').textContent =
+        totalStarts > 0 ? `開局完賽率 ${compRate}%（共 ${totalStarts} 局）` : '尚未開局';
+      document.getElementById('stat-kpi-accuracy').textContent = attempts > 0 ? `${accuracy}%` : '--%';
+      document.getElementById('stat-kpi-attempts').textContent = `答啱 ${correct} / 共 ${attempts} 次核對`;
+
+      // 主題小島熱度排行（由高至低排列）
+      const zonesData = [
+        { label: '🏝️ 數字果園島（數）', count: s('zone_num'), bar: 'bg-sky-500', crown: true },
+        { label: '⚖️ 度量魔法屋（度量）', count: s('zone_meas'), bar: 'bg-amber-500', crown: true },
+        { label: '🔷 圖形幾何城（圖形與空間）', count: s('zone_geo'), bar: 'bg-emerald-500', crown: true },
+        { label: '🧩 邏輯神秘谷（邏輯思維）', count: s('zone_logic'), bar: 'bg-purple-500', crown: true }
+      ].sort((a, b) => b.count - a.count);
+      document.getElementById('stat-zones-list').innerHTML = renderBarList(zonesData, 'bg-sky-500');
+
+      // 遊戲模式排行
+      const modesData = [
+        { label: '🎮 冒險闖關模式', count: s('mode_adventure'), bar: 'bg-emerald-500', crown: true },
+        { label: '🏆 模擬比賽模式', count: s('mode_exam'), bar: 'bg-orange-500', crown: true }
+      ].sort((a, b) => b.count - a.count);
+      document.getElementById('stat-modes-list').innerHTML = renderBarList(modesData, 'bg-emerald-500');
+
+      // 裝置分佈
+      const devicesData = [
+        { label: '📲 平板 (iPad / Tablet)', count: s('dev_tablet'), bar: 'bg-indigo-500', crown: false },
+        { label: '📱 手機 (iPhone / Android)', count: s('dev_phone'), bar: 'bg-sky-500', crown: false },
+        { label: '💻 電腦 (Mac / PC)', count: s('dev_desktop'), bar: 'bg-slate-600', crown: false }
+      ].sort((a, b) => b.count - a.count);
+      document.getElementById('stat-devices-list').innerHTML = renderBarList(devicesData, 'bg-indigo-500');
+
+      // 最愛角色小夥伴
+      const avatarsData = [
+        { emoji: '🐰', name: '小兔', count: s('avatar_rabbit') },
+        { emoji: '🐻', name: '小熊', count: s('avatar_bear') },
+        { emoji: '🐱', name: '小貓', count: s('avatar_cat') },
+        { emoji: '🦖', name: '小恐龍', count: s('avatar_dino') }
+      ].sort((a, b) => b.count - a.count);
+      const topAvatarCount = avatarsData[0]?.count || 0;
+      const totalAvatars = avatarsData.reduce((acc, a) => acc + a.count, 0);
+      document.getElementById('stat-avatars-grid').innerHTML = avatarsData.map((a, i) => {
+        const pct = totalAvatars > 0 ? Math.round((a.count / totalAvatars) * 100) : 0;
+        const isFav = i === 0 && a.count > 0 && a.count === topAvatarCount;
+        return `
+          <div class="bg-white p-2.5 rounded-xl border-2 ${isFav ? 'border-amber-400 shadow-sm' : 'border-amber-100'} flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-2xl">${a.emoji}</span>
+              <div>
+                <div class="font-black text-slate-800 text-xs sm:text-sm">${a.name} ${isFav ? '👑' : ''}</div>
+                <div class="text-[11px] font-bold text-slate-400">${pct}% 選用</div>
+              </div>
+            </div>
+            <strong class="font-black text-amber-800 text-sm sm:text-base">${a.count}</strong>
+          </div>
+        `;
+      }).join('');
+
+      // 其他重要指標
+      document.getElementById('stat-extra-reports').textContent = `${s('parent_reports').toLocaleString()} 次`;
+      document.getElementById('stat-extra-hints').textContent = `${s('hints_used').toLocaleString()} 次`;
+      document.getElementById('stat-extra-reshuffles').textContent = `${s('reshuffles').toLocaleString()} 次`;
+    }
+
+    function exportAnalyticsCSV() {
+      playSFX('pop');
+      const rows = [
+        ['Metric Key', 'Metric Name (Chinese)', 'Count'],
+        ['page_loads', '總進站瀏覽次數', analyticsSnapshot.page_loads || 0],
+        ['unique_visitors', '獨立訪客裝置數', analyticsSnapshot.unique_visitors || 0],
+        ['rounds_completed', '完成整輪遊戲次數', analyticsSnapshot.rounds_completed || 0],
+        ['parent_reports', '家長檢視備戰報告次數', analyticsSnapshot.parent_reports || 0],
+        ['mode_adventure', '遊戲模式：冒險闖關模式', analyticsSnapshot.mode_adventure || 0],
+        ['mode_exam', '遊戲模式：模擬比賽模式', analyticsSnapshot.mode_exam || 0],
+        ['zone_num', '主題小島：數字果園島（數）', analyticsSnapshot.zone_num || 0],
+        ['zone_meas', '主題小島：度量魔法屋（度量）', analyticsSnapshot.zone_meas || 0],
+        ['zone_geo', '主題小島：圖形幾何城（圖形與空間）', analyticsSnapshot.zone_geo || 0],
+        ['zone_logic', '主題小島：邏輯神秘谷（邏輯思維）', analyticsSnapshot.zone_logic || 0],
+        ['avatar_rabbit', '角色夥伴：小兔', analyticsSnapshot.avatar_rabbit || 0],
+        ['avatar_bear', '角色夥伴：小熊', analyticsSnapshot.avatar_bear || 0],
+        ['avatar_cat', '角色夥伴：小貓', analyticsSnapshot.avatar_cat || 0],
+        ['avatar_dino', '角色夥伴：小恐龍', analyticsSnapshot.avatar_dino || 0],
+        ['dev_tablet', '裝置：平板 (iPad / Tablet)', analyticsSnapshot.dev_tablet || 0],
+        ['dev_phone', '裝置：手機 (iPhone / Android)', analyticsSnapshot.dev_phone || 0],
+        ['dev_desktop', '裝置：電腦 (Mac / PC)', analyticsSnapshot.dev_desktop || 0],
+        ['ans_correct', '答題表現：答對題數', analyticsSnapshot.ans_correct || 0],
+        ['ans_wrong', '答題表現：答錯重試次數', analyticsSnapshot.ans_wrong || 0],
+        ['hints_used', '學習輔助：點擊博士貼士次數', analyticsSnapshot.hints_used || 0],
+        ['reshuffles', '題庫熱度：隨機換新題／再玩次數', analyticsSnapshot.reshuffles || 0]
+      ];
+      const csvContent = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      link.href = url;
+      link.download = `k2-math-island-traffic-${dateStr}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('已匯出 CSV 流量及熱門數據報表！');
+    }
+
+    // =========================================================================
+    // 14. 初始化首頁元件
     // =========================================================================
     function initApp() {
       applyLayoutMode();
       drawRandomQuestions();
       initGoogleAdSense();
+      initTrafficTracker();
+      initAdminTriggers();
 
       const renderAvatars = () => {
         document.getElementById('avatar-picker').innerHTML = AVATARS.map(av => `
